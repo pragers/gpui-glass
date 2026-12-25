@@ -1,0 +1,30 @@
+[package]
+name = "gpui-glass"
+version = "0.1.0"
+edition = "2024"
+description = "Glass surfaces, controls and a dock look for GPUI Kit apps"
+license = "MIT"
+repository = "https://github.com/pragers/gpui-glass"
+readme = "README.md"
+keywords = ["gpui", "gui", "glass", "blur", "ui"]
+categories = ["gui"]
+
+[dependencies]
+gpui-kit = "1.1"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["UI_ViewManagement"] }
+
+[dev-dependencies]
+gpui-kit = { version = "1.1", features = ["test-support"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
